@@ -1,0 +1,48 @@
+/* Admin panel — denser, work-focused variant of the storefront tokens */
+body.admin { background: #eef5f5; font-size: 1rem; padding-bottom: 0; }
+.admin-shell { display: flex; min-height: 100vh; }
+
+.admin-side {
+    width: 240px; flex: none; background: var(--deep-sea); color: #d4e8e8;
+    display: flex; flex-direction: column;
+}
+@media (min-width: 992px) {
+    .admin-side { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+}
+.admin-side.offcanvas-lg { --bs-offcanvas-bg: var(--deep-sea); --bs-offcanvas-width: 260px; }
+.admin-side-head { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1rem .75rem; }
+.brand-inverse, .brand-inverse:hover { color: #fff; font-size: 1.05rem; }
+.admin-side nav { display: flex; flex-direction: column; padding: .25rem .5rem; flex: 1; }
+.admin-link {
+    display: block; color: #d4e8e8; text-decoration: none; padding: .55rem .85rem; border-radius: 8px; font-weight: 600;
+}
+.admin-link:hover { background: rgba(255,255,255,.08); color: #fff; }
+.admin-link.active { background: var(--tide); color: #fff; }
+.admin-side-foot { padding: .5rem; border-top: 1px solid rgba(255,255,255,.12); }
+
+.admin-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.admin-top {
+    display: flex; align-items: center; gap: .75rem; padding: .75rem 1.25rem;
+    background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10;
+}
+.admin-title { font-size: 1.35rem; margin: 0; }
+.admin-content { padding: 1.25rem; }
+
+.stat {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; height: 100%;
+}
+.stat .label { color: var(--muted); font-size: .9rem; }
+.stat .value { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; color: var(--deep-sea); line-height: 1.1; }
+.stat-alert .value { color: var(--masala-dark); }
+
+.admin-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.admin-card-head { padding: .85rem 1rem; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.admin-card-head h2 { font-size: 1.05rem; margin: 0; }
+.admin-card-body { padding: 1rem; }
+
+.table-admin { margin: 0; font-size: .95rem; }
+.table-admin th { font-weight: 600; color: var(--muted); background: #f6fafa; white-space: nowrap; }
+.table-admin td, .table-admin th { padding: .6rem .8rem; vertical-align: middle; }
+
+.login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 1rem; background: var(--deep-sea); }
+.login-card { width: 100%; max-width: 400px; background: #fff; border-radius: var(--radius-lg); padding: 2rem; }

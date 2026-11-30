@@ -1,0 +1,15 @@
+# Fallback for hosts where the document root cannot point at /public.
+# Best practice: set the vhost DocumentRoot to <project>/public and this file is unused.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Deny direct access to anything outside public/
+    RewriteRule ^(app|bin|config|database|docs|resources|routes|storage|tests|vendor)(/|$) - [F,L]
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule ^(composer\.(json|lock)|README\.md|LICENSE)$ - [F,L]
+
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^((?!public/).*)$ public/$1 [L,NC]
+</IfModule>
